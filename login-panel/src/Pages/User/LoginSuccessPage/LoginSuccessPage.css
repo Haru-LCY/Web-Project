@@ -1,0 +1,399 @@
+.register-success-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #000;
+    overflow: hidden;
+    position: relative;
+}
+
+.animated-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(99, 70, 31, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+    animation: pulse 2s infinite;
+}
+
+.animated-text {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.char {
+    display: inline-block;
+    font-size: 4.5rem;
+    font-weight: bold;
+    color: #63461f;
+    text-shadow: 0 0 10px rgba(99, 70, 31, 0.7);
+    animation: pop-in 0.6s forwards, vibrate 0.3s infinite alternate;
+    opacity: 0;
+    transform: scale(0.5);
+    margin: 0 0.1em;
+}
+
+.char:nth-child(1) { animation-delay: 0s, 0.6s; }
+.char:nth-child(2) { animation-delay: 0.2s, 0.8s; }
+.char:nth-child(3) { animation-delay: 0.4s, 1s; }
+.char:nth-child(4) { animation-delay: 0.6s, 1.2s; }
+
+@keyframes pop-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+    }
+    80% {
+        opacity: 1;
+        transform: scale(1.2) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes vibrate {
+    0% {
+        transform: scale(1) rotate(-2deg);
+        text-shadow: 0 0 10px rgba(99, 70, 31, 0.7);
+    }
+    100% {
+        transform: scale(1.05) rotate(2deg);
+        text-shadow: 0 0 20px rgba(99, 70, 31, 0.9), 0 0 30px rgba(99, 70, 31, 0.6);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.8); opacity: 0.3; }
+    50% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(0.8); opacity: 0.3; }
+}
+
+.register-success-container::before,
+.register-success-container::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image:
+            radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 60%),
+            radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 60%);
+    background-position:
+            calc(50% - 100px) calc(50% + 50px),
+            calc(50% + 100px) calc(50% - 50px);
+    background-size: 10px 10px, 15px 15px;
+    background-repeat: no-repeat;
+    animation: sparkles 3s linear infinite;
+}
+
+@keyframes sparkles {
+    0% { opacity: 0; transform: scale(0); }
+    25% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0; transform: scale(0); }
+    75% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0); }
+}
+
+/* 新增：文字从中间扩展效果 */
+.expanding-text-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.expanding-text {
+    font-size: 6rem;
+    font-weight: bold;
+    color: #63461f;
+    text-shadow: 0 0 10px rgba(99, 70, 31, 0.7);
+    white-space: nowrap;
+    animation: expandFromCenter 2.5s ease-out forwards;
+}
+
+@keyframes expandFromCenter {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.2);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 流动文字容器 */
+.flowing-text-container {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* 垂直居中 */
+    position: fixed; /* 改为固定定位，确保相对于视口居中 */
+    top: 50%; /* 垂直居中 */
+    left: 50%; /* 水平居中 */
+    transform: translate(-50%, -50%); /* 确保完全居中 */
+    z-index: 200; /* 确保文字在最顶层 */
+    width: auto; /* 根据内容调整宽度 */
+    height: auto; /* 根据内容调整高度 */
+    pointer-events: none; /* 防止干扰其他元素 */
+}
+
+/* 流动字符样式 */
+.flowing-char {
+    display: inline-block;
+    font-size: 4.5rem;
+    font-weight: bold;
+    color: #63461f;
+    text-shadow: 0 0 10px rgba(99, 70, 31, 0.7);
+    margin: 0 0.1em;
+    opacity: 0;
+    transform: translateZ(10px);
+    animation: flow-in 1.6s forwards; /* 延长动画时间从1.5s到3s */
+}
+
+/* 为每个字符设置不同的动画延迟，延长间隔使流动更自然 */
+.flowing-char:nth-child(1) { animation-delay: 0.3s; }
+.flowing-char:nth-child(2) { animation-delay: 0.6s; }
+.flowing-char:nth-child(3) { animation-delay: 0.9s; }
+.flowing-char:nth-child(4) { animation-delay: 1.2s; }
+
+/* 修改流动动画，让动作更慢更平滑 */
+@keyframes flow-in {
+    0% {
+        opacity: 0;
+        transform: translateX(30px) translateY(15px) scale(0.3);
+    }
+    40% {
+        opacity: 0.6;
+        transform: translateX(-8px) translateY(-4px) scale(1.08);
+    }
+    70% {
+        transform: translateX(4px) translateY(2px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+    }
+}
+
+/* 新增：整体容器的流动效果 */
+@keyframes container-flow {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    30% {
+        opacity: 0.7;
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 落下文字容器 - 调整3D透视效果 */
+.falling-text-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    height: 300px; /* 增加高度以容纳更大范围的动画 */
+    perspective: 1000px; /* 调整3D透视效果 */
+    overflow: visible; /* 重要：允许内容超出容器显示 */
+    margin: 50px 0; /* 增加上下外边距 */
+}
+
+/* 落下字符样式 */
+.falling-char {
+    display: inline-block;
+    font-size: 4.5rem;
+    font-weight: bold;
+    color: #63461f;
+    margin: 0 0.15em; /* 增加字符间距 */
+    opacity: 0;
+    transform-style: preserve-3d; /* 保持3D变换 */
+    animation: fall-onto-page 1.5s cubic-bezier(0.17, 0.67, 0.83, 0.67) forwards;
+    will-change: transform, opacity; /* 性能优化 */
+}
+
+/* 3D落到页面上的动画 - 调整初始位置以避免超出视口 */
+@keyframes fall-onto-page {
+    0% {
+        opacity: 0;
+        transform: translateZ(400px) translateY(-50px) rotateX(45deg) scale(1.8);
+        text-shadow: 0 0 0 rgba(99, 70, 31, 0);
+    }
+    60% {
+        opacity: 0.9;
+        transform: translateZ(50px) translateY(10px) rotateX(15deg) scale(1.1);
+        text-shadow: 0 4px 10px rgba(99, 70, 31, 0.5);
+    }
+    75% {
+        transform: translateZ(-10px) translateY(-2px) rotateX(-5deg) scale(0.95);
+        text-shadow: 0 2px 5px rgba(99, 70, 31, 0.7);
+    }
+    90% {
+        transform: translateZ(5px) translateY(1px) rotateX(2deg) scale(1.02);
+        text-shadow: 0 1px 3px rgba(99, 70, 31, 0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateZ(0) translateY(0) rotateX(0) scale(1);
+        text-shadow: 0 1px 2px rgba(99, 70, 31, 0.9), 0 0 5px rgba(99, 70, 31, 0.5);
+    }
+}
+/* 从左侧滑入的动画 */
+.slide-in-left {
+    animation: slideInLeft 1.5s ease-out forwards;
+    transform: translateX(-100%);
+}
+
+/* 从右侧滑入的动画 */
+.slide-in-right {
+    animation: slideInRight 1.5s ease-out forwards;
+    transform: translateX(100%);
+}
+
+@keyframes slideInLeft {
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes expandFromCenter {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.2);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.expanding-doll-container {
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+}
+/* 添加到LoginSuccessPage.css */
+@keyframes fireworkFalling {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px) translateX(0) rotate(0deg);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(50px) translateX(15px) rotate(5deg);
+    }
+    40% {
+        transform: translateY(150px) translateX(-10px) rotate(-3deg);
+    }
+    60% {
+        transform: translateY(250px) translateX(15px) rotate(5deg);
+    }
+    80% {
+        transform: translateY(350px) translateX(-5px) rotate(-2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(450px) translateX(0) rotate(0);
+    }
+}
+
+.falling-firework {
+    position: absolute;
+    z-index: 5;
+    animation: fireworkFalling 3s ease-in-out forwards;
+}
+
+/* 反向落下动画：从下往上 */
+.reverse-fall {
+    animation: rise-onto-page 1.5s cubic-bezier(0.17, 0.67, 0.83, 0.67) forwards;
+}
+
+@keyframes rise-onto-page {
+    0% {
+        opacity: 0;
+        transform: translateZ(400px) translateY(50px) rotateX(-45deg) scale(1.8);
+        text-shadow: 0 0 0 rgba(99, 70, 31, 0);
+    }
+    60% {
+        opacity: 0.9;
+        transform: translateZ(50px) translateY(-10px) rotateX(-15deg) scale(1.1);
+        text-shadow: 0 -4px 10px rgba(99, 70, 31, 0.5);
+    }
+    75% {
+        transform: translateZ(-10px) translateY(2px) rotateX(5deg) scale(0.95);
+        text-shadow: 0 -2px 5px rgba(99, 70, 31, 0.7);
+    }
+    90% {
+        transform: translateZ(5px) translateY(-1px) rotateX(-2deg) scale(1.02);
+        text-shadow: 0 -1px 3px rgba(99, 70, 31, 0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateZ(0) translateY(0) rotateX(0) scale(1);
+        text-shadow: 0 -1px 2px rgba(99, 70, 31, 0.9), 0 0 5px rgba(99, 70, 31, 0.5);
+    }
+}
+
+.logo-container {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20%;
+    text-align: center;
+    z-index: 20;
+}
+
+@keyframes expand-logo {
+    0% {
+        transform: scaleX(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+.logo-image {
+    width: 100%;
+    height: auto;
+    transform-origin: center;
+    animation: expand-logo 1s ease-out forwards;
+}
